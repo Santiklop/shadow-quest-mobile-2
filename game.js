@@ -104,7 +104,7 @@
     enabled: window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0,
     joystickPointerId: null,
     vector: { x: 0, y: 0 },
-    maxRadius: 38,
+    maxRadius: 28,
   };
 
   const player = { x: 480, y: 330, speed: 3.2 };
