@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadow-quest-mobile-v2';
+const CACHE_NAME = 'shadow-quest-mobile-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
