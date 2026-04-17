@@ -630,8 +630,8 @@ button:disabled, .shop-item:disabled {
 }
 
 #stick-zone {
-  width: 132px;
-  height: 132px;
+  width: 108px;
+  height: 108px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -642,8 +642,8 @@ button:disabled, .shop-item:disabled {
 
 #stick-base {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   border: 1px solid rgba(62, 168, 255, 0.55);
   background: radial-gradient(circle at 35% 30%, rgba(62, 168, 255, 0.26), rgba(8, 12, 30, 0.92));
@@ -656,9 +656,9 @@ button:disabled, .shop-item:disabled {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
   border-radius: 50%;
   border: 1px solid rgba(219, 231, 255, 0.9);
   background: radial-gradient(circle at 35% 30%, #dbe7ff, #63b7ff 55%, #2a5f93);
@@ -674,9 +674,9 @@ button:disabled, .shop-item:disabled {
 }
 
 .touch-btn {
-  min-width: 106px;
-  min-height: 54px;
-  padding: 10px 14px;
+  min-width: 152px;
+  min-height: 50px;
+  padding: 8px 14px;
   border-radius: 16px;
   font-size: 15px;
   font-weight: 600;
@@ -915,7 +915,7 @@ button:disabled, .shop-item:disabled {
 
 @media (pointer: coarse), (hover: none) {
   body {
-    overflow: hidden;
+    overflow: auto;
   }
 
   #app-shell {
@@ -931,9 +931,92 @@ button:disabled, .shop-item:disabled {
   }
 
   #game {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 560px);
     max-height: none;
     border-radius: 16px;
+    overflow: visible;
+    background: rgba(3, 5, 12, 0.7);
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  #world {
+    order: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 640;
+    border: 1px solid rgba(62, 168, 255, 0.45);
+    border-radius: 16px;
+    box-shadow:
+      0 0 32px rgba(62, 168, 255, 0.22),
+      inset 0 0 30px rgba(138, 92, 246, 0.16);
+  }
+
+  #hud,
+  #notifications,
+  #hint {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    pointer-events: auto;
+    max-width: none;
+    width: 100%;
+  }
+
+  #hud {
+    order: -3;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid rgba(62, 168, 255, 0.36);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(9, 15, 31, 0.94), rgba(5, 7, 15, 0.98));
+    box-shadow: 0 0 22px rgba(62, 168, 255, 0.15);
+  }
+
+  #title {
+    max-width: 58%;
+    font-size: 13px;
+  }
+
+  #coins {
+    font-size: 13px;
+  }
+
+  #notifications {
+    order: -2;
+    gap: 6px;
+    align-items: stretch;
+  }
+
+  .notification {
+    max-width: none;
+    font-size: 12px;
+    padding: 9px 12px;
+    animation: none;
+  }
+
+  #hint {
+    order: -1;
+    align-self: stretch;
+    text-align: center;
+    white-space: normal;
+    font-size: 13px;
+    letter-spacing: 2px;
+    min-height: 0;
+  }
+
+  #overlay {
+    position: fixed;
+    inset: 0;
+    padding: 14px 10px;
+    z-index: 20;
   }
 
   #mobile-controls {
@@ -944,7 +1027,7 @@ button:disabled, .shop-item:disabled {
     top: auto;
     bottom: auto;
     width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 560px);
-    padding: 10px 12px;
+    padding: 8px 12px;
     border: 1px solid rgba(62, 168, 255, 0.36);
     border-radius: 20px;
     background: linear-gradient(180deg, rgba(10, 15, 31, 0.96), rgba(5, 6, 13, 0.98));
@@ -952,14 +1035,9 @@ button:disabled, .shop-item:disabled {
       0 0 28px rgba(62, 168, 255, 0.18),
       inset 0 0 18px rgba(138, 92, 246, 0.1);
     pointer-events: auto;
-  }
-
-  #hint {
-    top: 58px;
-    bottom: auto;
-    max-width: calc(100% - 24px);
-    font-size: 13px;
-    letter-spacing: 2px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
 
   .menu-subtitle {
@@ -1005,11 +1083,7 @@ button:disabled, .shop-item:disabled {
   }
 
   #notifications {
-    top: 84px;
-    right: 12px;
-    left: 12px;
     max-width: none;
-    align-items: flex-end;
   }
 
   .notification {
@@ -1151,8 +1225,12 @@ button:disabled, .shop-item:disabled {
     justify-content: center;
   }
 
+  #game {
+    width: min(calc(100vw - 24px - var(--safe-left) - var(--safe-right)), 760px);
+  }
+
   #mobile-controls {
-    width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 680px);
+    width: min(calc(100vw - 24px - var(--safe-left) - var(--safe-right)), 760px);
     align-items: center;
   }
 }

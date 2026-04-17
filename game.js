@@ -128,9 +128,10 @@
     enabled: window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0,
     joystickPointerId: null,
     vector: { x: 0, y: 0 },
-    maxRadius: 28,
+    maxRadius: 23,
   };
-  const WORLD_ICON_SCALE = mobile.enabled ? 1.2 : 1;
+  const WORLD_ICON_SCALE = mobile.enabled ? 1.35 : 1;
+  const HUD_LABEL_FONT = mobile.enabled ? '13px Consolas, monospace' : '11px Consolas, monospace';
 
   const player = { x: 480, y: 330, speed: 3.2 };
 
@@ -1043,6 +1044,7 @@
   }
 
   function drawSignature() {
+    if (mobile.enabled) return;
     ctx.save();
     ctx.font = '10px Consolas, monospace';
     ctx.fillStyle = 'rgba(169, 212, 255, 0.45)';
@@ -1058,6 +1060,7 @@
   const SIGNATURE_CENTER = { x: W - 90, y: H - 14 };
 
   function updateFireworks() {
+    if (mobile.enabled) return;
     const nearSig = !state.modalOpen && dist(player, SIGNATURE_CENTER) < 170;
     if (nearSig && state.t >= state.nextFireworkT) {
       const bx = SIGNATURE_CENTER.x + (Math.random() - 0.5) * 110;
@@ -1169,9 +1172,9 @@
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
     drawImageCentered(s.icon, 0, 0, 42 * WORLD_ICON_SCALE);
-    ctx.font = '11px Consolas, monospace';
+    ctx.font = HUD_LABEL_FONT;
     ctx.fillStyle = solved ? '#3a4e70' : '#8bb6e6';
-    ctx.fillText(solved ? '[ cleared ]' : s.label, 0, 56);
+    ctx.fillText(solved ? '[ cleared ]' : s.label, 0, mobile.enabled ? 62 : 56);
     ctx.restore();
   }
 
@@ -1191,9 +1194,9 @@
       ctx.beginPath(); ctx.arc(0, 0, 28 * pulse, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0;
       drawImageCentered('altar', 0, 0, 52 * WORLD_ICON_SCALE);
-      ctx.font = '11px Consolas, monospace';
+      ctx.font = HUD_LABEL_FONT;
       ctx.fillStyle = '#c8aaff';
-      ctx.fillText('Summoning Altar', 0, 58);
+      ctx.fillText('Summoning Altar', 0, mobile.enabled ? 64 : 58);
     } else {
       ctx.globalAlpha = 0.22;
       ctx.strokeStyle = '#404060';
@@ -1201,9 +1204,9 @@
       ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.stroke();
       drawImageCentered('altar', 0, 0, 48 * WORLD_ICON_SCALE);
       ctx.globalAlpha = 0.5;
-      ctx.font = '11px Consolas, monospace';
+      ctx.font = HUD_LABEL_FONT;
       ctx.fillStyle = '#4a5570';
-      ctx.fillText('[ sealed ]', 0, 58);
+      ctx.fillText('[ sealed ]', 0, mobile.enabled ? 64 : 58);
     }
     ctx.restore();
   }
@@ -1226,9 +1229,9 @@
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#fff';
     ctx.fillText('\u25B2', 0, 4);
-    ctx.font = '11px Consolas, monospace';
+    ctx.font = HUD_LABEL_FONT;
     ctx.fillStyle = '#66ffcc';
-    ctx.fillText('EXIT', 0, 56);
+    ctx.fillText('EXIT', 0, mobile.enabled ? 62 : 56);
     ctx.restore();
   }
 
@@ -1257,9 +1260,9 @@
     ctx.globalAlpha = defeated ? 0.46 : 1;
     drawImageCentered('boss', 0, 0, 62 * WORLD_ICON_SCALE);
     ctx.globalAlpha = 1;
-    ctx.font = '11px Consolas, monospace';
+    ctx.font = HUD_LABEL_FONT;
     ctx.fillStyle = defeated ? '#8888aa' : '#ff6080';
-    ctx.fillText(defeated ? '[ MONARCH SLAIN ]' : 'FINAL BOSS', 0, 70);
+    ctx.fillText(defeated ? '[ MONARCH SLAIN ]' : 'FINAL BOSS', 0, mobile.enabled ? 78 : 70);
     ctx.restore();
   }
 
@@ -2175,7 +2178,7 @@
     updateTitleUI();
     closeModal();
     audio.levelStart();
-    notify('\u2694\uFE0F  ' + L.title, 'win');
+    if (!mobile.enabled) notify('\u2694\uFE0F  ' + L.title, 'win');
   }
 
   function restartGame() {
@@ -2256,9 +2259,11 @@
   updateInteractButton();
   if (LEVELS[1].snake) spawnSnake();
   if (LEVELS[1].bear) spawnBear();
-  notify('\u2694\uFE0F  ' + LEVELS[1].title);
-  setTimeout(() => notify('Find 3 runes, then visit the altar.'), 700);
-  setTimeout(() => notify('\u26A0 Beware the serpent \u2014 head AND tail bite.', 'danger'), 1500);
-  setTimeout(() => notify(mobile.enabled ? '\u{1F3B5} Touch the joystick or buttons to enable audio.' : '\u{1F3B5} Tap or press any key to enable audio.'), 2300);
+  if (!mobile.enabled) {
+    notify('\u2694\uFE0F  ' + LEVELS[1].title);
+    setTimeout(() => notify('Find 3 runes, then visit the altar.'), 700);
+    setTimeout(() => notify('\u26A0 Beware the serpent \u2014 head AND tail bite.', 'danger'), 1500);
+    setTimeout(() => notify('\u{1F3B5} Tap or press any key to enable audio.'), 2300);
+  }
   loop();
 })();
