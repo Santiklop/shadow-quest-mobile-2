@@ -10,6 +10,30 @@
   const stickZone = document.getElementById('stick-zone');
   const stickBase = document.getElementById('stick-base');
   const stickKnob = document.getElementById('stick-knob');
+  const ASSET_URLS = {
+    player: 'assets/player-shadow.svg',
+    bear: 'assets/bear-bard.svg',
+    boss: 'assets/boss-monarch.svg',
+    altar: 'assets/altar-sigil.svg',
+    'pet-cat': 'assets/pet-cat.svg',
+    'pet-dog': 'assets/pet-dog.svg',
+    'pet-dragon': 'assets/pet-dragon.svg',
+    'pet-unicorn': 'assets/pet-unicorn.svg',
+    sequence: 'assets/station-sequence.svg',
+    lock: 'assets/station-lock.svg',
+    memory: 'assets/station-memory.svg',
+    circuit: 'assets/station-circuit.svg',
+    seer: 'assets/station-seer.svg',
+    color: 'assets/station-color.svg',
+    cipher: 'assets/station-cipher.svg',
+  };
+  const imageAssets = {};
+  Object.entries(ASSET_URLS).forEach(([key, src]) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    imageAssets[key] = img;
+  });
 
   // ==========================================================
   // LEVEL DEFINITIONS
@@ -19,9 +43,9 @@
       title: 'Level 1 \u2014 The Shadow Gate',
       coinTarget: 3,
       stations: [
-        { id: 'sequence', x: 180, y: 180, label: 'Rune Sequence', emoji: '\u{1F52E}', difficulty: 1 },
-        { id: 'lock',     x: 780, y: 200, label: 'Arcane Lock',   emoji: '\u{1F5DD}', difficulty: 1 },
-        { id: 'memory',   x: 180, y: 490, label: 'Shadow Pairs',  emoji: '\u{1F300}', difficulty: 1 },
+        { id: 'sequence', x: 180, y: 180, label: 'Rune Sequence', icon: 'sequence', difficulty: 1 },
+        { id: 'lock',     x: 780, y: 200, label: 'Arcane Lock',   icon: 'lock', difficulty: 1 },
+        { id: 'memory',   x: 180, y: 490, label: 'Shadow Pairs',  icon: 'memory', difficulty: 1 },
       ],
       shopPos: { x: 780, y: 480 },
       exitPos: { x: 480, y: 580 },
@@ -34,11 +58,11 @@
       title: 'Level 2 \u2014 The Inner Sanctum',
       coinTarget: 5,
       stations: [
-        { id: 'sequence', x: 140, y: 160, label: 'Rune Sequence',   emoji: '\u{1F52E}', difficulty: 2 },
-        { id: 'memory',   x: 480, y: 130, label: 'Shadow Pairs',    emoji: '\u{1F300}', difficulty: 2 },
-        { id: 'lock',     x: 820, y: 160, label: 'Arcane Lock',     emoji: '\u{1F5DD}', difficulty: 2 },
-        { id: 'circuit',  x: 220, y: 450, label: 'Rune Circuit',    emoji: '\u{1F4A1}', difficulty: 2 },
-        { id: 'seer',     x: 740, y: 450, label: "Seer's Sequence", emoji: '\u{1F522}', difficulty: 2 },
+        { id: 'sequence', x: 140, y: 160, label: 'Rune Sequence',   icon: 'sequence', difficulty: 2 },
+        { id: 'memory',   x: 480, y: 130, label: 'Shadow Pairs',    icon: 'memory', difficulty: 2 },
+        { id: 'lock',     x: 820, y: 160, label: 'Arcane Lock',     icon: 'lock', difficulty: 2 },
+        { id: 'circuit',  x: 220, y: 450, label: 'Rune Circuit',    icon: 'circuit', difficulty: 2 },
+        { id: 'seer',     x: 740, y: 450, label: "Seer's Sequence", icon: 'seer', difficulty: 2 },
       ],
       shopPos: { x: 480, y: 560 },
       exitPos: { x: 480, y: 610 },
@@ -51,13 +75,13 @@
       title: 'Level 3 \u2014 The Abyssal Vault',
       coinTarget: 7,
       stations: [
-        { id: 'sequence', x: 130, y: 140, label: 'Rune Sequence',   emoji: '\u{1F52E}', difficulty: 3 },
-        { id: 'memory',   x: 480, y: 120, label: 'Shadow Pairs',    emoji: '\u{1F300}', difficulty: 3 },
-        { id: 'lock',     x: 830, y: 140, label: 'Arcane Lock',     emoji: '\u{1F5DD}', difficulty: 3 },
-        { id: 'circuit',  x: 180, y: 330, label: 'Rune Circuit',    emoji: '\u{1F4A1}', difficulty: 3 },
-        { id: 'seer',     x: 780, y: 330, label: "Seer's Sequence", emoji: '\u{1F522}', difficulty: 3 },
-        { id: 'color',    x: 280, y: 500, label: 'Color Mixer',     emoji: '\u{1F3A8}' },
-        { id: 'cipher',   x: 680, y: 500, label: 'Ancient Cipher',  emoji: '\u{1F524}' },
+        { id: 'sequence', x: 130, y: 140, label: 'Rune Sequence',   icon: 'sequence', difficulty: 3 },
+        { id: 'memory',   x: 480, y: 120, label: 'Shadow Pairs',    icon: 'memory', difficulty: 3 },
+        { id: 'lock',     x: 830, y: 140, label: 'Arcane Lock',     icon: 'lock', difficulty: 3 },
+        { id: 'circuit',  x: 180, y: 330, label: 'Rune Circuit',    icon: 'circuit', difficulty: 3 },
+        { id: 'seer',     x: 780, y: 330, label: "Seer's Sequence", icon: 'seer', difficulty: 3 },
+        { id: 'color',    x: 280, y: 500, label: 'Color Mixer',     icon: 'color' },
+        { id: 'cipher',   x: 680, y: 500, label: 'Ancient Cipher',  icon: 'cipher' },
       ],
       shopPos: { x: 120, y: 430 },
       exitPos: null,
@@ -70,10 +94,10 @@
   };
 
   const PETS = {
-    cat:     { id: 'cat',     name: 'Shadow Cat',     emoji: '\u{1F431}', price: 3 },
-    dog:     { id: 'dog',     name: 'Shadow Dog',     emoji: '\u{1F436}', price: 3 },
-    dragon:  { id: 'dragon',  name: 'Shadow Dragon',  emoji: '\u{1F409}', price: 5 },
-    unicorn: { id: 'unicorn', name: 'Shadow Unicorn', emoji: '\u{1F984}', price: 7 },
+    cat:     { id: 'cat',     name: 'Shadow Cat',     icon: 'pet-cat', price: 3 },
+    dog:     { id: 'dog',     name: 'Shadow Dog',     icon: 'pet-dog', price: 3 },
+    dragon:  { id: 'dragon',  name: 'Shadow Dragon',  icon: 'pet-dragon', price: 5 },
+    unicorn: { id: 'unicorn', name: 'Shadow Unicorn', icon: 'pet-unicorn', price: 7 },
   };
 
   // ==========================================================
@@ -106,6 +130,7 @@
     vector: { x: 0, y: 0 },
     maxRadius: 28,
   };
+  const WORLD_ICON_SCALE = mobile.enabled ? 1.2 : 1;
 
   const player = { x: 480, y: 330, speed: 3.2 };
 
@@ -201,6 +226,14 @@
   }
 
   updateViewportHeight();
+
+  function drawImageCentered(key, x, y, w, h) {
+    const img = imageAssets[key];
+    if (!img || !img.complete || !img.naturalWidth) return false;
+    const hh = h != null ? h : w;
+    ctx.drawImage(img, x - w / 2, y - hh / 2, w, hh);
+    return true;
+  }
 
   // ==========================================================
   // AUDIO
@@ -944,10 +977,7 @@
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
 
-    ctx.font = (36 * b.size) + 'px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('\u{1F43B}', 0, 2);
+    drawImageCentered('bear', 0, 0, 70 * b.size * WORLD_ICON_SCALE);
 
     // Balalaika
     const bx = 16 * b.size;
@@ -1118,7 +1148,7 @@
   }
 
   function drawStation(s, solved) {
-    const pulse = 1 + Math.sin(state.t * 0.05 + s.x * 0.01) * 0.08;
+    const pulse = (1 + Math.sin(state.t * 0.05 + s.x * 0.01) * 0.08) * WORLD_ICON_SCALE;
     ctx.save();
     ctx.translate(s.x, s.y);
     ctx.globalAlpha = solved ? 0.28 : 0.9;
@@ -1138,10 +1168,7 @@
     }
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
-    ctx.font = '24px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(s.emoji, 0, 2);
+    drawImageCentered(s.icon, 0, 0, 42 * WORLD_ICON_SCALE);
     ctx.font = '11px Consolas, monospace';
     ctx.fillStyle = solved ? '#3a4e70' : '#8bb6e6';
     ctx.fillText(solved ? '[ cleared ]' : s.label, 0, 56);
@@ -1163,10 +1190,7 @@
       ctx.beginPath(); ctx.arc(0, 0, 42 * pulse, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.arc(0, 0, 28 * pulse, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.font = '28px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('\u26E9', 0, 2);
+      drawImageCentered('altar', 0, 0, 52 * WORLD_ICON_SCALE);
       ctx.font = '11px Consolas, monospace';
       ctx.fillStyle = '#c8aaff';
       ctx.fillText('Summoning Altar', 0, 58);
@@ -1175,10 +1199,7 @@
       ctx.strokeStyle = '#404060';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.stroke();
-      ctx.font = '26px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('\u26E9', 0, 2);
+      drawImageCentered('altar', 0, 0, 48 * WORLD_ICON_SCALE);
       ctx.globalAlpha = 0.5;
       ctx.font = '11px Consolas, monospace';
       ctx.fillStyle = '#4a5570';
@@ -1233,11 +1254,9 @@
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
-    ctx.font = '34px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#fff';
-    ctx.fillText(defeated ? '\u2620' : '\u{1F480}', 0, 4);
+    ctx.globalAlpha = defeated ? 0.46 : 1;
+    drawImageCentered('boss', 0, 0, 62 * WORLD_ICON_SCALE);
+    ctx.globalAlpha = 1;
     ctx.font = '11px Consolas, monospace';
     ctx.fillStyle = defeated ? '#8888aa' : '#ff6080';
     ctx.fillText(defeated ? '[ MONARCH SLAIN ]' : 'FINAL BOSS', 0, 70);
@@ -1251,10 +1270,7 @@
     grad.addColorStop(1, 'rgba(62, 168, 255, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(player.x, player.y, 38, 0, Math.PI * 2); ctx.fill();
-    ctx.font = '34px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('\u{1F467}', player.x, player.y);
+    drawImageCentered('player', player.x, player.y, 62 * WORLD_ICON_SCALE);
     ctx.restore();
   }
 
@@ -1277,10 +1293,7 @@
       grad.addColorStop(1, cOut);
       ctx.fillStyle = grad;
       ctx.beginPath(); ctx.arc(pi.x, pi.y, 32, 0, Math.PI * 2); ctx.fill();
-      ctx.font = pi.id === 'dragon' || pi.id === 'unicorn' ? '32px serif' : '26px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(PETS[pi.id].emoji, pi.x, pi.y);
+      drawImageCentered(PETS[pi.id].icon, pi.x, pi.y, (pi.id === 'dragon' || pi.id === 'unicorn' ? 56 : 50) * WORLD_ICON_SCALE);
       ctx.restore();
     });
   }
@@ -2088,7 +2101,7 @@
       btn.dataset.pet = item.id;
       if (ls().coins < item.price) btn.disabled = true;
       btn.innerHTML =
-        '<div class="pet-emoji">' + item.emoji + '</div>' +
+        '<img class="pet-art" src="' + ASSET_URLS[item.icon] + '" alt="' + item.name + '" />' +
         '<div>' + item.name + '</div>' +
         '<div class="price">\u2726 ' + item.price + '</div>';
       btn.addEventListener('click', () => buyPet(item));

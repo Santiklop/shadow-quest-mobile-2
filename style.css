@@ -49,6 +49,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   padding:
     max(6px, var(--safe-top))
     max(8px, var(--safe-right))
@@ -687,6 +688,13 @@ button:disabled, .shop-item:disabled {
   opacity: 0.45;
 }
 
+.pet-art {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(62, 168, 255, 0.28));
+}
+
 /* ---------- Shop ---------- */
 .shop-items {
   display: flex;
@@ -752,9 +760,15 @@ button:disabled, .shop-item:disabled {
 
 .boss-sprite {
   font-size: 64px;
-  filter: drop-shadow(0 0 20px #ff0050);
   margin: 6px 0;
   animation: bossPulse 1.6s infinite alternate;
+}
+
+.boss-sprite-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px #ff0050);
 }
 
 @keyframes bossPulse {
@@ -888,19 +902,64 @@ button:disabled, .shop-item:disabled {
 }
 
 .victory-crown {
-  font-size: 64px;
-  filter: drop-shadow(0 0 22px var(--gold));
   margin: 6px 0;
   animation: bossPulse 2s infinite alternate;
 }
 
+.victory-crown-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px var(--gold));
+}
+
 @media (pointer: coarse), (hover: none) {
+  body {
+    overflow: hidden;
+  }
+
+  #app-shell {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding:
+      max(6px, var(--safe-top))
+      max(6px, var(--safe-right))
+      max(10px, var(--safe-bottom))
+      max(6px, var(--safe-left));
+  }
+
+  #game {
+    width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 560px);
+    max-height: none;
+    border-radius: 16px;
+  }
+
   #mobile-controls {
     display: flex;
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 560px);
+    padding: 10px 12px;
+    border: 1px solid rgba(62, 168, 255, 0.36);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(10, 15, 31, 0.96), rgba(5, 6, 13, 0.98));
+    box-shadow:
+      0 0 28px rgba(62, 168, 255, 0.18),
+      inset 0 0 18px rgba(138, 92, 246, 0.1);
+    pointer-events: auto;
   }
 
   #hint {
-    bottom: 18px;
+    top: 58px;
+    bottom: auto;
+    max-width: calc(100% - 24px);
+    font-size: 13px;
+    letter-spacing: 2px;
   }
 
   .menu-subtitle {
@@ -916,50 +975,9 @@ button:disabled, .shop-item:disabled {
   .notification {
     font-size: 12px;
   }
-}
-
-@media (pointer: coarse) and (orientation: portrait) {
+ 
   #orientation-note {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    pointer-events: none;
-    z-index: 6;
-  }
-
-  .orientation-card {
-    width: min(320px, 100%);
-    padding: 18px 20px;
-    border: 1px solid rgba(62, 168, 255, 0.7);
-    border-radius: 22px;
-    background: rgba(5, 8, 18, 0.88);
-    box-shadow: 0 0 30px rgba(0, 170, 255, 0.2);
-    text-align: center;
-    backdrop-filter: blur(5px);
-  }
-
-  .orientation-icon {
-    font-size: 34px;
-    color: var(--blue);
-    text-shadow: 0 0 12px var(--blue-glow);
-  }
-
-  .orientation-title {
-    margin-top: 6px;
-    letter-spacing: 3px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #dbe7ff;
-  }
-
-  .orientation-text {
-    margin-top: 8px;
-    color: #89a0c4;
-    font-size: 13px;
-    line-height: 1.5;
+    display: none !important;
   }
 }
 
@@ -987,7 +1005,7 @@ button:disabled, .shop-item:disabled {
   }
 
   #notifications {
-    top: 58px;
+    top: 84px;
     right: 12px;
     left: 12px;
     max-width: none;
@@ -1059,16 +1077,82 @@ button:disabled, .shop-item:disabled {
   }
 }
 
-@media (pointer: coarse) and (orientation: landscape) {
+@media (pointer: coarse) and (orientation: portrait) {
   #mobile-controls {
+    justify-content: space-between;
     align-items: center;
   }
 
   .touch-cluster {
-    align-self: end;
+    align-self: center;
   }
 
   #touch-actions {
     align-self: center;
+    min-width: 112px;
+  }
+
+  #title {
+    max-width: 60%;
+  }
+
+  #coins {
+    font-size: 13px;
+  }
+
+  .panel,
+  .panel-boss {
+    width: min(96vw, 560px);
+  }
+
+  .panel h2,
+  .panel-boss h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle,
+  .boss-prompt,
+  .clues {
+    font-size: 14px;
+  }
+
+  .seq-slot,
+  .seq-buttons button,
+  .circuit-rune,
+  .seer-options button,
+  .sigil-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lock-digit {
+    width: 56px;
+    height: 64px;
+    font-size: 30px;
+  }
+
+  .swatch {
+    width: 90px;
+    height: 90px;
+  }
+
+  .cipher-input {
+    font-size: 24px;
+  }
+
+  .touch-label {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  #app-shell {
+    justify-content: center;
+  }
+
+  #mobile-controls {
+    width: min(calc(100vw - 12px - var(--safe-left) - var(--safe-right)), 680px);
+    align-items: center;
   }
 }

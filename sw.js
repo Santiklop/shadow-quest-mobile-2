@@ -9,6 +9,22 @@ const CORE_ASSETS = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
+  './assets/player-shadow.svg',
+  './assets/bear-bard.svg',
+  './assets/boss-monarch.svg',
+  './assets/victory-crown.svg',
+  './assets/altar-sigil.svg',
+  './assets/pet-cat.svg',
+  './assets/pet-dog.svg',
+  './assets/pet-dragon.svg',
+  './assets/pet-unicorn.svg',
+  './assets/station-sequence.svg',
+  './assets/station-lock.svg',
+  './assets/station-memory.svg',
+  './assets/station-circuit.svg',
+  './assets/station-seer.svg',
+  './assets/station-color.svg',
+  './assets/station-cipher.svg',
 ];
 
 self.addEventListener('install', (event) => {
